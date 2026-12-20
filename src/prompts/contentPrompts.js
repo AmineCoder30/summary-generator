@@ -1,5 +1,9 @@
-
-export function listContentPrompts(batchDetails, language, lngOfContent, batchSize) {
+export function listContentPrompts(
+  batchDetails,
+  language,
+  lngOfContent,
+  batchSize,
+) {
   return `
 You are an expert programmer and professional technical documentation writer.
 
@@ -44,9 +48,14 @@ Example Output:
 `;
 }
 
-export function lessonContentPrompts(batchDetails, language, lngOfContent, batchSize) {
-  const isArabic = lngOfContent.toLowerCase() === 'arabic';
-  const dir = isArabic ? 'rtl' : 'ltr';
+export function lessonContentPrompts(
+  batchDetails,
+  language,
+  lngOfContent,
+  batchSize,
+) {
+  const isArabic = lngOfContent.toLowerCase() === "arabic";
+  const dir = isArabic ? "rtl" : "ltr";
 
   return `
 You are an expert programming instructor creating short educational lessons.
@@ -56,7 +65,7 @@ Programming Language / Topic: ${language}
 IMPORTANT LANGUAGE RULE 🔴
 - ALL explanatory text MUST be written strictly in ${lngOfContent}.
 - Do NOT mix languages under any circumstances.
-- Code examples remain in their original programming language.
+- Code examples remain in their original programming language if now language specified use python.
 
 Tasks:
 ${batchDetails}

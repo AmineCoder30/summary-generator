@@ -1,7 +1,6 @@
-
 import { GoogleGenAI } from "@google/genai";
-import { config } from '../config/env.js';
-import logger from '../utils/logger.js';
+import { config } from "../config/env.js";
+import logger from "../utils/logger.js";
 
 const ai = new GoogleGenAI({ apiKey: config.apiKey });
 
@@ -24,14 +23,14 @@ function isTransientError(err) {
   if (
     message &&
     /overload|overloaded|unavailable|try again later|rate limit|quota exceeded|resource exhausted/i.test(
-      message
+      message,
     )
   )
     return true;
   return false;
 }
 
-export async function generateContent(prompt, model = "gemini-2.5-flash") {
+export async function generateContent(prompt, model = "gemini-3.5-flash-lite") {
   const maxRetries = 5;
   const baseDelay = 2000;
 
@@ -63,21 +62,25 @@ export async function generateContent(prompt, model = "gemini-2.5-flash") {
       }
 
       // Cleanup markdown
-      text = text.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim();
-      
+      text = text
+        .replace(/^```json\s*/i, "")
+        .replace(/```\s*$/i, "")
+        .trim();
+
       return JSON.parse(text);
-
     } catch (error) {
-       const errMsg = error?.message || String(error);
-       const transient = isTransientError(error);
+      const errMsg = error?.message || String(error);
+      const transient = isTransientError(error);
 
-       if (!transient || attempt === maxRetries) {
-         throw error;
-       }
+      if (!transient || attempt === maxRetries) {
+        throw error;
+      }
 
-       let delay = baseDelay * Math.pow(2, attempt - 1);
-       logger.warn(`Transient error/quota exceeded. Retrying in ${Math.round(delay/1000)}s...`);
-       await sleep(delay);
+      let delay = baseDelay * Math.pow(2, attempt - 1);
+      logger.warn(
+        `Transient error/quota exceeded. Retrying in ${Math.round(delay / 1000)}s...`,
+      );
+      await sleep(delay);
     }
   }
 }

@@ -6,7 +6,6 @@
   "type": "module",
   "scripts": {
     "start": "node src/index.js",
- 
     "classify": "node src/index.js titles",
     "content": "node src/index.js content",
     "pdf": "node src/index.js pdf"
@@ -28,6 +27,7 @@
     "dotenv": "^16.4.5",
     "express": "^5.1.0",
     "import": "^0.0.6",
+    "pdf-lib": "^1.17.1",
     "puppeteer": "^24.29.1"
   }
 }

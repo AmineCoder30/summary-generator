@@ -93,7 +93,7 @@ Generate detailed lessons for the topics created in step 1. You can also customi
 npm run content "JavaScript"
 
 # Custom Language & Color (e.g., Green)
-npm run content "JavaScript" -- --lang=english --color="#27ae60"
+npm run content "JavaScript" -- --lang=english --color="#2783ae"
 ```
 
 **Output:** `output/content.json` and `output/content.html`
@@ -111,6 +111,21 @@ npm run pdf "JavaScript" -- --color="#27ae60"
 ```
 
 **Output:** `output/JavaScript_summary.pdf`
+
+### Insert pages at the beginning of an existing PDF
+
+The `append-pdf.js` utility inserts every page from a second PDF at the
+beginning of the original, preserving the additional PDF's page order, and
+saves the result to a separate file. Install the project dependencies
+(including `pdf-lib`) with `npm install`, then run:
+
+```bash
+node append-pdf.js original.pdf additional.pdf output.pdf
+```
+
+The original PDF remains unchanged, and the output path must not already exist.
+Missing or unreadable files, invalid PDFs, and output write errors are reported
+in the terminal.
 
 ## 🎨 Color Selection
 
